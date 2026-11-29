@@ -372,6 +372,33 @@ dialog.lightbox[open] { animation: pop .35s cubic-bezier(.2, .9, .3, 1.2); }
   font-variant-numeric: lining-nums;
 }
 
+/* ---------- catálogo de dijes y aretes (página completa) ---------- */
+dialog.catpage { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 0 48px; border: 0; background: var(--paper); color: var(--ink); overflow-y: auto; }
+dialog.catpage::backdrop { background: var(--paper); }
+dialog.catpage[open] { animation: cpIn .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes cpIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.cp-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 28px; padding: 18px max(24px, calc(50vw - 560px)); background: rgba(236, 232, 225, .94); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(168, 98, 60, .25); }
+.cp-head h2 { margin: 0; font: italic 500 34px/1.1 var(--font-display); color: var(--copper-dark); }
+.cp-head p { margin: 4px 0 0; font-size: 13px; color: var(--copper-dark); opacity: .85; }
+.cp-back { flex: none; padding: 10px 18px; border: 1px solid rgba(168, 98, 60, .55); border-radius: 999px; background: var(--card); font: 500 11px/1 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--copper-dark); cursor: pointer; }
+.cp-back span { font-size: 16px; vertical-align: -1px; margin-right: 4px; }
+.cp-back:hover { border-color: var(--copper); }
+.cp-back:focus-visible, .cp-item:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.cp-sec { padding: 28px max(24px, calc(50vw - 560px)) 0; }
+.cp-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(168, 98, 60, .2); padding-bottom: 8px; }
+.cp-sec-head h3 { margin: 0; font: italic 500 26px/1.2 var(--font-display); color: var(--ink); }
+.cp-sec-head span { font: 500 11px/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--copper); }
+.cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px; }
+.cp-item { position: relative; padding: 10px 10px 0; border: 0; border-radius: 3px; background: var(--card); box-shadow: 0 12px 26px rgba(74, 42, 26, .2), 0 1px 2px rgba(74, 42, 26, .2); font: inherit; color: inherit; text-align: center; cursor: zoom-in; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.cp-item:nth-child(odd) { transform: rotate(-1.2deg); }
+.cp-item:nth-child(even) { transform: rotate(1deg); }
+.cp-item:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 18px 34px rgba(74, 42, 26, .26), 0 1px 2px rgba(74, 42, 26, .2); }
+.cp-item img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.cp-item span { display: block; padding: 10px 4px 12px; font: italic 500 19px/1.25 var(--font-display); color: var(--copper-dark); }
+.cp-item .tag { top: 18px; right: -4px; padding: 5px 12px 5px 14px; font-size: 13px; }
+.cp-more { margin: 36px 0 0; text-align: center; font: italic 18px var(--font-display); color: var(--copper-dark); opacity: .8; }
+@media (prefers-reduced-motion: reduce) { dialog.catpage[open] { animation: none; } .cp-item { transition: none; } }
+
 /* ---------- shop: Peru map ---------- */
 dialog.shop {
   border: 0;
@@ -1251,10 +1278,10 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
         <span>Nacimiento navideño</span>
         <b class="tag">S/ 120</b>
       </button>
-      <button class="card" type="button" id="cardB" data-full="img/collar.webp" data-caption="Collar flor de cobre" data-variant="68197647351961" data-price="35" aria-label="Ver foto: Collar flor de cobre, S/ 35" tabindex="-1">
-        <img src="img/collar.webp" alt="Collar con colgante de flor tejida en alambre de cobre y cristal negro al centro" width="900" height="1200">
-        <span>Collar flor de cobre</span>
-        <b class="tag">S/ 35</b>
+      <button class="card" type="button" id="cardB" data-catalog="1" aria-label="Ver catálogo: dijes y aretes, desde S/ 25" tabindex="-1">
+        <img src="img/juego-mandala-celeste.webp" alt="Juego de dije tipo mandala tejido en alambre dorado con cristales celestes y aretes a juego" width="900" height="1200">
+        <span>Dijes y aretes</span>
+        <b class="tag">S/ 25</b>
       </button>
     </div>
 
@@ -1412,6 +1439,47 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   </div>
 </dialog>
 
+<dialog class="catpage" id="catPage" aria-labelledby="catTitle">
+  <header class="cp-head">
+    <button class="cp-back" id="catClose" type="button"><span aria-hidden="true">‹</span> Volver a la carta</button>
+    <div><h2 id="catTitle">Dijes y aretes</h2><p>Tejidos a mano en alambre, en Cusco. Toca una pieza para verla y comprarla.</p></div>
+  </header>
+  <section class="cp-sec" aria-labelledby="cpJuegos">
+    <div class="cp-sec-head"><h3 id="cpJuegos">Juegos de dije y aretes</h3><span>5 piezas · S/ 25 cada uno</span></div>
+    <div class="cp-grid">
+      <button class="cp-item" type="button" data-full="img/juego-flores-celestes.webp" data-caption="Juego dije y aretes · Flores celestes" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flores celestes, S/ 25">
+        <img src="img/juego-flores-celestes.webp" alt="Juego de dije de tres flores tejidas en alambre con perlas celestes y aretes de flor a juego" width="900" height="1200" loading="lazy">
+        <span>Flores celestes</span><b class="tag">S/ 25</b>
+      </button>
+      <button class="cp-item" type="button" data-full="img/juego-corazon-dorado.webp" data-caption="Juego dije y aretes · Corazón dorado" data-price="25" aria-label="Ver foto: Juego dije y aretes · Corazón dorado, S/ 25">
+        <img src="img/juego-corazon-dorado.webp" alt="Juego de dije de corazón tejido en alambre dorado con esfera azul y aretes de esfera a juego" width="900" height="1200" loading="lazy">
+        <span>Corazón dorado</span><b class="tag">S/ 25</b>
+      </button>
+      <button class="cp-item" type="button" data-full="img/juego-mandala-celeste.webp" data-caption="Juego dije y aretes · Mandala celeste" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala celeste, S/ 25">
+        <img src="img/juego-mandala-celeste.webp" alt="Juego de dije redondo tipo mandala tejido en alambre dorado con cristales celestes y aretes de flor" width="900" height="1200" loading="lazy">
+        <span>Mandala celeste</span><b class="tag">S/ 25</b>
+      </button>
+      <button class="cp-item" type="button" data-full="img/juego-mandala-cobre.webp" data-caption="Juego dije y aretes · Mandala cobre y verde" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala cobre y verde, S/ 25">
+        <img src="img/juego-mandala-cobre.webp" alt="Juego de dije redondo tejido en alambre de cobre con cristales verdes y celestes y aretes de flor" width="900" height="1200" loading="lazy">
+        <span>Mandala cobre y verde</span><b class="tag">S/ 25</b>
+      </button>
+      <button class="cp-item" type="button" data-full="img/juego-flor-rosada.webp" data-caption="Juego dije y aretes · Flor rosada" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor rosada, S/ 25">
+        <img src="img/juego-flor-rosada.webp" alt="Juego de dije de flor tejida en alambre dorado con cristal rosado y aretes a juego" width="900" height="1200" loading="lazy">
+        <span>Flor rosada</span><b class="tag">S/ 25</b>
+      </button>
+    </div>
+  </section>
+  <section class="cp-sec" aria-labelledby="cpCollares">
+    <div class="cp-sec-head"><h3 id="cpCollares">Collares</h3><span>1 pieza</span></div>
+    <div class="cp-grid">
+      <button class="cp-item" type="button" data-full="img/collar.webp" data-caption="Collar flor de cobre" data-price="35" data-variant="68197647351961" aria-label="Ver foto: Collar flor de cobre, S/ 35">
+        <img src="img/collar.webp" alt="Collar con colgante de flor tejida en alambre de cobre y cristal negro al centro" width="900" height="1200" loading="lazy">
+        <span>Collar flor de cobre</span><b class="tag">S/ 35</b>
+      </button>
+    </div>
+  </section>
+  <p class="cp-more">Pronto más piezas.</p>
+</dialog>
 <dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
   <figure class="media" id="lbMedia">
     <img id="lbImg" src="" alt="">
@@ -1930,8 +1998,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
   let current = null;
-  cards.forEach((c) => c.addEventListener('click', () => {
-    if (!open) return;
+  const catPage = document.getElementById('catPage');
+  function openLb(c) {
     lbImg.src = c.dataset.full;
     lbImg.alt = c.querySelector('img').alt;
     lbCap.textContent = c.dataset.caption;
@@ -1939,7 +2007,14 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     current = c;
     viewer.load(c.dataset.spin ? { base: c.dataset.spin, n: Number(c.dataset.spinN) } : null, c.dataset.caption, c.dataset.model);
     if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }
+  cards.forEach((c) => c.addEventListener('click', () => {
+    if (!open) return;
+    if (c.dataset.catalog) { catPage.showModal(); catPage.scrollTop = 0; return; }
+    openLb(c);
   }));
+  catPage.querySelectorAll('.cp-item').forEach((it) => it.addEventListener('click', () => openLb(it)));
+  document.getElementById('catClose').addEventListener('click', () => catPage.close());
   const closeLb = () => (lb.close ? lb.close() : lb.removeAttribute('open'));
   lb.addEventListener('close', () => viewer.stop());
   document.getElementById('lbClose').addEventListener('click', closeLb);
@@ -2673,7 +2748,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     const br = confirmBtn.getBoundingClientRect();
     if (typeof lastTap !== 'undefined') lastTap = { x: br.left + br.width / 2, y: br.top + br.height / 2 };
     // let the link open WhatsApp first, then close the map and open the green
-    setTimeout(() => { closeShop(); showThanks(thanksOrigin()); }, 60);
+    setTimeout(() => { closeShop(); if (catPage.open) catPage.close(); showThanks(thanksOrigin()); }, 60);
   });
   // ---------- libro de reclamaciones ----------
   const LIBRO_CORREO = 'myamanualidades2026@gmail.com';
