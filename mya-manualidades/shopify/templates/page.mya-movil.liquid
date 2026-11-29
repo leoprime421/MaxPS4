@@ -276,6 +276,7 @@ body::before {
   overflow: hidden;
 }
 .item:hover { transform: rotate(0deg) translateY(-3px); }
+.item img.fit { object-fit: contain; background: #eeebe6; }
 .item:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .item img {
   display: block;
@@ -1325,8 +1326,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     <div class="chips" role="group" aria-label="Filtrar piezas">
       <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
       <button class="chip" type="button" data-f="munecos" aria-pressed="false">Muñecos</button>
-      <button class="chip" type="button" data-f="collares" aria-pressed="false">Collares</button>
       <button class="chip" type="button" data-f="juegos" aria-pressed="false">Juegos</button>
+      <button class="chip" type="button" data-f="llaveros" aria-pressed="false">Llaveros</button>
     </div>
     <div id="cats"></div>
     <p class="soon">Pronto más piezas.</p>
@@ -1609,8 +1610,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   // Catálogo: para agregar una pieza, copia una línea y cambia sus datos.
   const CATEGORIAS = [
     { id: 'munecos', nombre: 'Muñecos' },
-    { id: 'collares', nombre: 'Collares' },
     { id: 'juegos', nombre: 'Juegos dije y aretes' },
+    { id: 'llaveros', nombre: 'Llaveros' },
   ];
   const PRODUCTOS = [
     { cat: 'munecos', nombre: 'Nacimiento navideño', precio: 120, img: '{{ "mya-belen.webp" | asset_url }}', variant: '68197647319193',
@@ -1618,9 +1619,6 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       model: '{{ "mya-modelo-3d.json" | asset_url }}',
       alt: 'Nacimiento con María, José y el Niño hechos a mano, con aureolas de filigrana dorada',
       desc: 'María, José y el Niño hechos a mano, con aureolas de filigrana dorada.' },
-    { cat: 'collares', nombre: 'Collar flor de cobre', precio: 35, img: '{{ "mya-collar.webp" | asset_url }}', variant: '68197647351961',
-      alt: 'Collar con colgante de flor tejida en alambre de cobre y cristal negro al centro',
-      desc: 'Flor tejida a mano en alambre de cobre, con un cristal negro al centro y cadena de cobre.' },
     { cat: 'juegos', nombre: 'Juego dije y aretes · Flores celestes', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900',
       alt: 'Juego de dije de tres flores tejidas en alambre con perlas celestes y aretes de flor a juego',
       desc: 'Dije de tres flores tejidas a mano en alambre dorado con perlas celestes, cadena y aretes a juego.' },
@@ -1636,6 +1634,60 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     { cat: 'juegos', nombre: 'Juego dije y aretes · Flor rosada', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900',
       alt: 'Juego de dije de flor tejida en alambre dorado con cristal rosado y aretes a juego',
       desc: 'Flor tejida a mano en alambre dorado con un cristal rosado, cadena y aretes a juego.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Mandala de cobre', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.36_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije redondo tejido en alambre de cobre y aretes de florcita',
+      desc: 'Dije redondo tejido a mano en alambre de cobre, cadena y aretes de florcita a juego.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Mandala dorado', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.34_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije redondo calado tejido en alambre dorado y aretes de florcita',
+      desc: 'Dije redondo calado, tejido a mano en alambre dorado, con cadena y aretes de florcita.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Sol dorado y celeste', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije redondo tejido en alambre dorado con centro celeste y aretes de flor',
+      desc: 'Dije redondo tejido a mano en alambre dorado con centro celeste, cadena y aretes de flor.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Flor de cobre y cristal azul', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.45_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de flor tejida en alambre de cobre con cristal azul y aretes a juego',
+      desc: 'Flor tejida a mano en alambre de cobre con un cristal azul al centro, cadena y aretes a juego.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Aros de cobre con perlas', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.46_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de flor y aro tejidos en alambre de cobre con perlitas y aretes colgantes',
+      desc: 'Flor y aro tejidos a mano en alambre de cobre con perlitas, cadena y aretes colgantes a juego.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Flor y hoja de cobre', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM_1.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de flor de cobre con hoja colgante y aretes de flor',
+      desc: 'Flor de cobre con hoja colgante tejida a mano, cadena y aretes de flor.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Flor con perla y hoja', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM_1.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de flor de cobre con perla y hoja colgante, aretes de flor con perla',
+      desc: 'Flor de cobre con perla al centro y hoja colgante, cadena y aretes de flor con perla.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Flor y hoja rojiza', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.44_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de flor y hoja tejidas en alambre de cobre rojizo y aretes de flor',
+      desc: 'Flor y hoja tejidas a mano en alambre de cobre rojizo, cadena y aretes de flor.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Florcita dorada', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de florcita dorada con piedrita colgante y aretes redondos',
+      desc: 'Florcita tejida a mano en alambre dorado con una piedrita colgante, cadena y aretes redondos.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Flor dorada con perla', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de florcita dorada con perla colgante y aretes de flor con perla',
+      desc: 'Florcita dorada con perla colgante, cadena y aretes de flor con perla.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Rombos dorados', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM_1.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de dos rombos tejidos en alambre dorado y aretes de flor',
+      desc: 'Dos rombos tejidos a mano en alambre dorado, cadena y aretes de flor.' },
+    { cat: 'juegos', nombre: 'Juego dije y aretes · Rombo con cristal', precio: 25, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.42_PM.jpg?v=1795982327&width=900',
+      alt: 'Juego de dije de rombo dorado con cristal blanco y aretes de cristal',
+      desc: 'Rombo tejido a mano en alambre dorado con un cristal blanco, cadena y aretes de cristal.' },
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido rosado', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de osita tejida a crochet con vestido rosado y argolla dorada',
+      desc: 'Osita tejida a mano a crochet, con vestido rosado y argolla dorada.' },
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido turquesa', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de osita café tejida a crochet con vestido turquesa',
+      desc: 'Osita café tejida a mano a crochet, con vestido turquesa y argolla dorada.' },
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido salmón', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de osita café oscuro tejida a crochet con vestido salmón',
+      desc: 'Osita café oscuro tejida a mano a crochet, con vestido salmón y argolla dorada.' },
+    { cat: 'llaveros', nombre: 'Llavero · Oso con corazón', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de osito blanco tejido a crochet abrazando un corazón rojo',
+      desc: 'Osito blanco tejido a mano a crochet, abrazando un corazón rojo.' },
+    { cat: 'llaveros', nombre: 'Llavero · Conejita de vestido rosado', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de conejita blanca tejida a crochet con vestido rosado',
+      desc: 'Conejita blanca tejida a mano a crochet, con vestido rosado y argolla dorada.' },
+    { cat: 'llaveros', nombre: 'Llavero · Mariquita con flor', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900', fit: true,
+      alt: 'Llavero de mariquita roja tejida a crochet con una margarita',
+      desc: 'Mariquita roja tejida a mano a crochet, con una margarita y argolla dorada.' },
   ];
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1688,7 +1740,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       b.className = 'item';
       b.style.setProperty('--r', `${i % 2 ? 1.4 : -1.4}deg`);
       b.setAttribute('aria-label', `${p.nombre}, S/ ${p.precio}`);
-      b.innerHTML = `<img src="${p.img}" alt="${p.alt}" loading="lazy" width="3" height="4">
+      b.innerHTML = `<img src="${p.img}" alt="${p.alt}"${p.fit ? ' class="fit"' : ''} loading="lazy" width="3" height="4">
         <b class="tag">S/ ${p.precio}</b>
         <span class="item-name">${p.nombre}</span>
         <span class="item-meta">Ver pieza <b>S/ ${p.precio}</b></span>`;
