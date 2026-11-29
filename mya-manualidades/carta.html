@@ -920,6 +920,9 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
 .pay-opt[aria-checked="true"] { border-color: var(--copper); box-shadow: 0 0 0 3px rgba(168, 98, 60, .18); }
 .pay-opt:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .pay-opt b { display: block; font-size: 15px; }
+.pay-wait { margin: 12px 0 4px; padding: 12px 14px; border-radius: 10px; background: #fff4e5; border: 1px solid #e8b27a; color: #5a3210; }
+.pay-wait strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.pay-wait p { margin: 0; font-size: 13px; line-height: 1.45; }
 .pay-opt small { display: block; margin-top: 2px; font-size: 12px; color: var(--copper-dark); opacity: .85; }
 .pi {
   flex: none;
@@ -1494,12 +1497,13 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       <button class="pay-opt" type="button" role="radio" aria-checked="false" data-m="tarjeta" hidden><i class="pi pi-card" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 10h20M6 15h4" stroke="currentColor" stroke-width="1.6"/></svg></i><span><b>Tarjeta de crédito o débito</b><small>Visa, Mastercard y otras</small></span></button>
     </div>
     <div class="pay-detail" id="payDetail" aria-live="polite" hidden></div>
+    <div class="pay-wait" id="payWait" role="note" hidden><strong>No pagues todavía</strong><p>Escríbenos primero por WhatsApp con tu pedido. Te confirmamos que la pieza está disponible y te decimos cómo pagar. No envíes ningún pago ni comprobante hasta que te lo pidamos.</p></div>
     <p class="pay-terms" id="payShopNote" hidden>En el siguiente paso eliges cómo pagar (Yape, Plin o tarjeta) y confirmas tu pedido. Te llega la confirmación a tu correo y queda guardado en tu cuenta.</p>
     <p class="pay-terms">Al enviar tu pedido aceptas nuestros <button type="button" class="consent-link" data-terms>Términos y condiciones</button>.</p>
   </section>
   <div class="shop-foot">
     <output id="summary" aria-live="polite"></output>
-    <button class="buy-btn" id="payBtn" type="button" disabled>Métodos de pago</button>
+    <button class="buy-btn" id="payBtn" type="button" disabled>Continuar</button>
     <a class="buy-btn" id="confirmBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span id="confirmTxt">Enviar pedido por WhatsApp</span></a>
   </div>
 </dialog>
@@ -1959,11 +1963,13 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     if (SHOP_CUSTOMER) store.set('mya-session', { provider: 'shopify', sub: String(SHOP_CUSTOMER.id), name: SHOP_CUSTOMER.name || (SHOP_CUSTOMER.email || 'Cliente').split('@')[0], email: SHOP_CUSTOMER.email || '' });
     else if (prev && (prev.provider === 'shopify' || prev.demo)) store.del('mya-session');
   }
+  // Inicio de sesión apagado: los pedidos se coordinan por WhatsApp. Cambia a true para volver a mostrarlo.
+  const LOGIN_ON = false;
   const auth = {
-    user: store.get('mya-session'),
+    user: LOGIN_ON ? store.get('mya-session') : null,
     subs: [],
     on(fn) { this.subs.push(fn); fn(this.user); },
-    set(u) { this.user = u; if (u) store.set('mya-session', u); else store.del('mya-session'); this.subs.forEach((f) => f(u)); },
+    set(u) { if (!LOGIN_ON) u = null; this.user = u; if (u) store.set('mya-session', u); else store.del('mya-session'); this.subs.forEach((f) => f(u)); },
     addrKey() { return this.user ? `mya-dir:${this.user.provider}:${this.user.sub}` : null; },
   };
   const loadScript = (src) => new Promise((ok, fail) => {
@@ -2076,7 +2082,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
 
   // account button in the page corner
   function mountAccount(host, short) {
-    if (!host) return;
+    if (!host || !LOGIN_ON) return;
     const wrap = document.createElement('div');
     wrap.className = 'acct-wrap';
     host.appendChild(wrap);
@@ -2166,6 +2172,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       if (payMethod === 'yape' || payMethod === 'plin') return m + `Quiero pagar con ${METODOS[payMethod].n}. ¿Me pasas el número para pagar S/ ${total()}?`;
       return m + `Quiero pagar con tarjeta. ¿Me envías el link de pago?`;
     }
+    if (!PAGO_ON) return m + `\nEntiendo que debo grabar la apertura del paquete.\n¿Está disponible? Espero su confirmación para saber cómo pagar.`;
     return m + `¿Cómo coordinamos el pago y la entrega?`;
   };
 
@@ -2197,7 +2204,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     payBtn.disabled = !on;
     if (!on && !payEl.hidden) hidePay();
     const shopFlow = useShopCheckout();
-    const can = on && (shopFlow || !!payMethod) && document.getElementById('unboxOk').checked;
+    const can = on && (shopFlow || !PAGO_ON || !!payMethod) && document.getElementById('unboxOk').checked;
     confirmBtn.setAttribute('aria-disabled', can ? 'false' : 'true');
     confirmBtn.querySelector('svg').style.display = shopFlow ? 'none' : '';
     if (shopFlow) {
@@ -2232,19 +2239,23 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   const confirmTxt = document.getElementById('confirmTxt');
   const shopBody = shop.querySelector('.shop-body');
   let payMethod = null;
+  // Pago apagado: el cliente solo nos escribe; nosotros le decimos cómo pagar. Cambia a true para elegir Yape/Plin otra vez.
+  const PAGO_ON = false;
   function showPay() {
     if (!ready()) return;
     shopBody.hidden = true; payEl.hidden = false;
     payBtn.hidden = true; confirmBtn.hidden = false;
     document.getElementById('payTotal').textContent = `S/ ${total()}`;
     const shopFlow = useShopCheckout();
-    payEl.querySelector('.pay-opts').hidden = shopFlow;
-    if (shopFlow) payDetail.hidden = true;
-    document.getElementById('payTitle').textContent = shopFlow ? 'Antes de pagar' : 'Elige cómo pagar';
+    payEl.querySelector('.pay-opts').hidden = shopFlow || !PAGO_ON;
+    if (shopFlow || !PAGO_ON) payDetail.hidden = true;
+    document.getElementById('payWait').hidden = shopFlow || PAGO_ON;
+    document.getElementById('payTitle').textContent = shopFlow ? 'Antes de pagar' : PAGO_ON ? 'Elige cómo pagar' : 'Antes de pedir';
+    if (!shopFlow && !PAGO_ON) confirmTxt.textContent = 'Contactar por WhatsApp';
     document.getElementById('payShopNote').hidden = !shopFlow;
     if (shopFlow) confirmTxt.textContent = 'Ir a pagar';
     refresh();
-    const first = shopFlow ? document.getElementById('unboxOk') : payEl.querySelector(payMethod ? `[data-m="${payMethod}"]` : '.pay-opt');
+    const first = (shopFlow || !PAGO_ON) ? document.getElementById('unboxOk') : payEl.querySelector(payMethod ? `[data-m="${payMethod}"]` : '.pay-opt');
     first.focus({ preventScroll: true });
   }
   function hidePay() {
@@ -2510,7 +2521,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       placed.innerHTML = `<div class="placed-card"><h4>Envío a</h4><strong>${shipPlace()}</strong>
         <p>Recoges en la agencia Shalom de tu ciudad (no hacemos entregas a domicilio); ${envioTxt()}. Llega en ${ENTREGA(chosen)} después del despacho.</p>
         <div class="placed-actions"><button class="ghost-btn" type="button" data-a="other">Cambiar</button></div></div>
-        <p class="placed-note">¿Quieres guardar tu dirección completa? <button class="ghost-btn" type="button" data-a="login">Iniciar sesión</button></p>`;
+        ${LOGIN_ON ? '' : '<!--'}<p class="placed-note">¿Quieres guardar tu dirección completa? <button class="ghost-btn" type="button" data-a="login">Iniciar sesión</button></p>${LOGIN_ON ? '' : '-->'}`;
     }
     placed.querySelectorAll('[data-a]').forEach((b) => b.addEventListener('click', () => {
       const a = b.dataset.a;
@@ -2532,6 +2543,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   mapBack.addEventListener('click', backToCountry);
 
   function renderWho(u) {
+    who.hidden = !LOGIN_ON;
+    if (!LOGIN_ON) return;
     if (u) {
       who.innerHTML = `<span>Hola, <b>${u.name.split(' ')[0]}</b>${u.demo ? ' (vista previa)' : ''}</span>`;
       const out = document.createElement('button');
@@ -2621,10 +2634,11 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     document.getElementById('tkShipLabel').textContent = 'Envío por Shalom a ' + shipPlace();
     document.getElementById('tkShip').textContent = gratis() ? 'Gratis' : 'Se paga en Shalom';
     document.getElementById('tkTotal').textContent = 'S/ ' + total();
-    document.getElementById('tkPay').textContent = payMethod ? METODOS[payMethod].n : '';
+    document.getElementById('tkPay').textContent = payMethod ? METODOS[payMethod].n : 'Te lo decimos por WhatsApp';
     const note = document.getElementById('tkNote');
     if (payMethod === 'yape' || payMethod === 'plin') note.innerHTML = `Te responderemos por WhatsApp con el número de ${METODOS[payMethod].n} para pagar <b>S/ ${total()}</b>. Si WhatsApp no se abrió, escríbenos al <b>994 970 194</b>.`;
     else if (payMethod === 'tarjeta') note.innerHTML = 'Te enviaremos el link de pago con tarjeta por WhatsApp. Si WhatsApp no se abrió, escríbenos al <b>994 970 194</b>.';
+    else if (!PAGO_ON) note.innerHTML = '<b>No pagues todavía.</b> Te responderemos por WhatsApp para confirmar tu pedido y decirte cómo pagar. Si WhatsApp no se abrió, escríbenos al <b>994 970 194</b>.';
     else note.innerHTML = 'Si WhatsApp no se abrió, escríbenos al <b>994 970 194</b> o copia el pedido y envíalo.';
     note.innerHTML += ` Preparamos tu pedido en ${PREPARACION} y despachamos los ${DESPACHO}. <b>Recuerda grabar la apertura del paquete.</b>`;
     document.getElementById('tkWa').href = confirmBtn.href;
@@ -2655,7 +2669,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       if (!chosen || !document.getElementById('unboxOk').checked) e.preventDefault();
       return;
     }
-    if (!chosen || !payMethod || !document.getElementById('unboxOk').checked) { e.preventDefault(); return; }
+    if (!chosen || (PAGO_ON && !payMethod) || !document.getElementById('unboxOk').checked) { e.preventDefault(); return; }
     const br = confirmBtn.getBoundingClientRect();
     if (typeof lastTap !== 'undefined') lastTap = { x: br.left + br.width / 2, y: br.top + br.height / 2 };
     // let the link open WhatsApp first, then close the map and open the green
