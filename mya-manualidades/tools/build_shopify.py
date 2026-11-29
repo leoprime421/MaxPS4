@@ -20,17 +20,20 @@ ASSETS = {
     'img/logo-flap.webp': 'mya-logo-flap.webp',
     'img/belen.webp': 'mya-belen.webp',
     'img/collar.webp': 'mya-collar.webp',
-    'img/juego-flores-celestes.webp': 'mya-juego-flores-celestes.webp',
-    'img/juego-corazon-dorado.webp': 'mya-juego-corazon-dorado.webp',
-    'img/juego-mandala-celeste.webp': 'mya-juego-mandala-celeste.webp',
-    'img/juego-mandala-cobre.webp': 'mya-juego-mandala-cobre.webp',
-    'img/juego-flor-rosada.webp': 'mya-juego-flor-rosada.webp',
     'img/modelo-3d.gltf.json': 'mya-modelo-3d.json',
     'provincias.json': 'mya-provincias.json',
     'lib/three.min.js': 'mya-three.min.js',
     'lib/GLTFLoader.js': 'mya-GLTFLoader.js',
     'lib/OrbitControls.js': 'mya-OrbitControls.js',
     'lib/RoomEnvironment.js': 'mya-RoomEnvironment.js',
+}
+# Fotos subidas a Configuración → Archivos de Shopify (se usan por su enlace del CDN)
+FILES = {
+    'img/juego-flores-celestes.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900',
+    'img/juego-corazon-dorado.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/33701589-4c60-461e-b321-a438172e6125.jpg?v=1795980968&width=900',
+    'img/juego-mandala-celeste.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/df200d3b-daa0-4df6-ad8f-6627794630a2.jpg?v=1795980968&width=900',
+    'img/juego-mandala-cobre.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0ba0ccb8-8387-4c0c-a81d-005aaf7eb744.jpg?v=1795980968&width=900',
+    'img/juego-flor-rosada.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900',
 }
 SPINS = {'img/jose-360/': 8}
 for base, n in SPINS.items():
@@ -48,6 +51,8 @@ def convert(src, view_switch):
     # longest paths first so 'img/jose-360/0.webp' never half-matches
     for local in sorted((k for k in ASSETS if not k.startswith('img/jose-360/')), key=len, reverse=True):
         s = s.replace(local, url(ASSETS[local]))
+    for local, link in FILES.items():
+        s = s.replace(local, link)
     frames = ',\n'.join(
         '    "%s": [%s]' % (base, ', '.join('"%s"' % url(ASSETS[f'{base}{k}.webp']) for k in range(n)))
         for base, n in SPINS.items())
