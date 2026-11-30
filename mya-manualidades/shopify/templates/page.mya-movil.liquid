@@ -276,6 +276,9 @@ body::before {
   overflow: hidden;
 }
 .item:hover { transform: rotate(0deg) translateY(-3px); }
+.cat-intro { margin: -2px 0 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+.cat-intro p { margin: 0; }
+.cat-intro .cat-gift { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--copper); background: rgba(168, 98, 60, .08); font-size: 12.5px; color: var(--copper-dark); }
 .item img.fit { object-fit: contain; background: #eeebe6; }
 .item:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .item img {
@@ -1614,7 +1617,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   // Catálogo: para agregar una pieza, copia una línea y cambia sus datos.
   const CATEGORIAS = [
     { id: 'munecos', nombre: 'Muñecos' },
-    { id: 'juegos', nombre: 'Juegos de dijes y aretes' },
+    { id: 'juegos', nombre: 'Juegos de dijes y aretes',
+      intro: 'Hermosas joyas realizadas a mano en la técnica de tejido en punto peruano. Utilizamos hilos metálicos recubiertos de polímero, que las hacen hipoalergénicas y altamente maleables. Trabajamos en tonos gold, gold light y cobre, con una variedad de cristales y pedrería.', gift: 'De regalo incluimos una cadena de fantasía sencilla, solo como referencia para lucir tu dije: el precio corresponde únicamente al dije y los aretes.' },
     { id: 'llaveros', nombre: 'Llaveros' },
   ];
   const PRODUCTOS = [
@@ -1743,7 +1747,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     const sec = document.createElement('section');
     sec.className = 'cat';
     sec.dataset.cat = c.id;
-    sec.innerHTML = `<div class="cat-head"><h3>${c.nombre}</h3><span>${list.length} ${list.length === 1 ? 'pieza' : 'piezas'}</span></div><div class="grid"></div>`;
+    sec.innerHTML = `<div class="cat-head"><h3>${c.nombre}</h3><span>${list.length} ${list.length === 1 ? 'pieza' : 'piezas'}</span></div>${c.intro ? `<div class="cat-intro"><p>${c.intro}</p>${c.gift ? `<p class="cat-gift">${c.gift}</p>` : ''}</div>` : ''}<div class="grid"></div>`;
     const grid = sec.querySelector('.grid');
     list.forEach((p, i) => {
       const b = document.createElement('button');

@@ -400,6 +400,9 @@ dialog.catpage[open] { animation: cpIn .45s cubic-bezier(.2, .8, .2, 1); }
 .cp-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(168, 98, 60, .2); padding-bottom: 8px; }
 .cp-sec-head h3 { margin: 0; font: italic 500 26px/1.2 var(--font-display); color: var(--ink); }
 .cp-sec-head span { font: 500 11px/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--copper); }
+.cp-intro { max-width: 760px; margin: -4px 0 22px; font-size: 14px; line-height: 1.65; color: var(--ink); }
+.cp-intro p { margin: 0; }
+.cp-intro .cp-gift { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--copper); background: rgba(168, 98, 60, .08); font-size: 13px; color: var(--copper-dark); }
 .cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px; }
 .cp-item { position: relative; padding: 10px 10px 0; border: 0; border-radius: 3px; background: var(--card); box-shadow: 0 12px 26px rgba(74, 42, 26, .2), 0 1px 2px rgba(74, 42, 26, .2); font: inherit; color: inherit; text-align: center; cursor: zoom-in; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
 .cp-item:nth-child(odd) { transform: rotate(-1.2deg); }
@@ -1464,6 +1467,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   </header>
   <section class="cp-sec" id="cpJuegos" aria-labelledby="cpJuegosT">
     <div class="cp-sec-head"><h3 id="cpJuegosT">Juegos de dijes y aretes</h3><span>17 piezas · S/ 25 cada uno</span></div>
+    <div class="cp-intro"><p>Hermosas joyas realizadas a mano en la técnica de tejido en punto peruano. Utilizamos hilos metálicos recubiertos de polímero, que las hacen hipoalergénicas y altamente maleables. Trabajamos en tonos gold, gold light y cobre, con una variedad de cristales y pedrería.</p><p class="cp-gift">De regalo incluimos una cadena de fantasía sencilla, solo como referencia para lucir tu dije: el precio corresponde únicamente al dije y los aretes.</p></div>
     <div class="cp-grid">
       <button class="cp-item" type="button" data-full="img/juego-flores-celestes.webp" data-caption="Juego de dijes y aretes · Flores celestes" data-price="25" data-desc="Dije de tres flores tejidas a mano en alambre, con perlas celestes, y aretes a juego. El precio es solo por el dije y los aretes, que son las piezas tejidas a mano. Te obsequiamos una cadena de fantasía sencilla, solo como referencia para lucirlo; te recomendamos cambiarla por una cadena de tu preferencia." data-specs="Aretes: 4 cm de alto con gancho y 1.8 cm de ancho, aprox.|Dije: 7 cm de alto y 2 cm de ancho, aprox.|Cadena de fantasía de obsequio, sencilla y solo de referencia|Tejido a mano en alambre|El precio incluye solo el dije y los aretes" aria-label="Ver foto: Juego de dijes y aretes · Flores celestes, S/ 25">
         <img src="img/juego-flores-celestes.webp" alt="Juego de dije de tres flores tejidas en alambre con perlas celestes y aretes de flor a juego" width="900" height="1200" loading="lazy">
