@@ -267,6 +267,10 @@ body::before {
 .cat-intro p { margin: 0; }
 .cat-intro .cat-gift { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--copper); background: rgba(168, 98, 60, .08); font-size: 12.5px; color: var(--copper-dark); }
 .item .tag.tag-ltd { top: 64%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #2f7a60, var(--velvet, #1d5a45) 55%, #123d2f); }
+.item img.fit ~ .tag.tag-ltd { top: 16px; }
+.item-contact { text-decoration: none; color: inherit; }
+.item-contact-txt { display: block; padding: 0 4px 2px; font-size: 12px; line-height: 1.45; color: var(--copper-dark); text-align: left; }
+.cat-note { margin: 18px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(29, 90, 69, .08); font-size: 13px; line-height: 1.55; color: var(--ink); }
 .item img.fit { object-fit: contain; background: #eeebe6; }
 .item:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .item img {
@@ -1607,7 +1611,9 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     { id: 'munecos', nombre: 'Muñecos' },
     { id: 'juegos', nombre: 'Juegos de dijes y aretes',
       intro: 'Hermosas joyas realizadas a mano en la técnica de tejido en punto peruano. Utilizamos hilos metálicos recubiertos de polímero, que las hacen hipoalergénicas y altamente maleables. Trabajamos en tonos gold, gold light y cobre, con una variedad de cristales y pedrería.', gift: 'De regalo incluimos una cadena de fantasía sencilla, solo como referencia para lucir tu dije: el precio corresponde únicamente al dije y los aretes.' },
-    { id: 'llaveros', nombre: 'Llaveros' },
+    { id: 'llaveros', nombre: 'Llaveros',
+      contacto: { img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/36989ea3-f189-4be9-a89a-3bb7455344eb.jpg?v=1796072268&width=900', alt: 'Variedad de llaveros tejidos a crochet: ositas con vestidos de colores, ositos con corazón, mariquitas y conejita', titulo: 'Más modelos', texto: 'Contáctanos para escoger entre los diferentes trajes, tonos de piel y más.', link: 'https://wa.me/51994970194?text=%C2%A1Hola%20MYA%20Manualidades%21%20Me%20interesan%20los%20llaveros%20tejidos.%20Quisiera%20ver%20los%20diferentes%20trajes%20y%20tonos%20de%20piel%20que%20tienen%20disponibles.' },
+      nota: '¿Te gustó otro color? Tenemos más modelos de llaveros: contáctanos por WhatsApp para escoger entre los diferentes trajes, tonos de piel y más.' },
   ];
   const PRODUCTOS = [
     { cat: 'munecos', nombre: 'Nacimiento navideño', precio: 120, img: 'img/belen.webp', variant: '68197647319193',
@@ -1668,22 +1674,22 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       alt: 'Juego de dije redondo tejido en alambre dorado con cristales rosados y aretes de flor con cristal rosado',
       desc: 'Dije redondo tejido a mano en alambre dorado con cristales rosados, y aretes de flor con cristal rosado colgante.',
       specs: ['Aretes: 3.6 x 1.2 cm, aprox.', 'Dije: 3.2 x 2.5 cm, aprox.', 'Cadena de fantasía de obsequio, sencilla y solo de referencia', 'El precio incluye solo el dije y los aretes'] },
-    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido rosado', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido rosado', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de osita tejida a crochet con vestido rosado y argolla dorada',
       desc: 'Osita tejida a mano a crochet, con vestido rosado y argolla dorada.' },
-    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido turquesa', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido turquesa', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de osita café tejida a crochet con vestido turquesa',
       desc: 'Osita café tejida a mano a crochet, con vestido turquesa y argolla dorada.' },
-    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido salmón', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Osita de vestido salmón', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de osita café oscuro tejida a crochet con vestido salmón',
       desc: 'Osita café oscuro tejida a mano a crochet, con vestido salmón y argolla dorada.' },
-    { cat: 'llaveros', nombre: 'Llavero · Oso con corazón', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Oso con corazón', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de osito blanco tejido a crochet abrazando un corazón rojo',
       desc: 'Osito blanco tejido a mano a crochet, abrazando un corazón rojo.' },
-    { cat: 'llaveros', nombre: 'Llavero · Conejita de vestido rosado', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Conejita de vestido rosado', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de conejita blanca tejida a crochet con vestido rosado',
       desc: 'Conejita blanca tejida a mano a crochet, con vestido rosado y argolla dorada.' },
-    { cat: 'llaveros', nombre: 'Llavero · Mariquita con flor', precio: 35, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900', fit: true,
+    { cat: 'llaveros', nombre: 'Llavero · Mariquita con flor', precio: 25, limitada: true, img: 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900', fit: true,
       alt: 'Llavero de mariquita roja tejida a crochet con una margarita',
       desc: 'Mariquita roja tejida a mano a crochet, con una margarita y argolla dorada.' },
   ];
@@ -1751,6 +1757,16 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       grid.appendChild(b);
       items.push(b);
     });
+    if (c.contacto) {
+      const k = c.contacto, a = document.createElement('a');
+      a.className = 'item item-contact';
+      a.href = k.link; a.target = '_blank'; a.rel = 'noopener';
+      a.style.setProperty('--r', `${list.length % 2 ? 1.4 : -1.4}deg`);
+      a.setAttribute('aria-label', `${k.titulo}: ${k.texto} Abre WhatsApp`);
+      a.innerHTML = `<img src="${k.img}" alt="${k.alt}" class="fit" loading="lazy" width="3" height="4"><span class="item-name">${k.titulo}</span><span class="item-contact-txt">${k.texto}</span><span class="item-meta">Escríbenos por WhatsApp</span>`;
+      grid.appendChild(a);
+    }
+    if (c.nota) { const n = document.createElement('p'); n.className = 'cat-note'; n.textContent = c.nota; sec.appendChild(n); }
     cats.appendChild(sec);
   });
 

@@ -410,6 +410,12 @@ dialog.catpage[open] { animation: cpIn .45s cubic-bezier(.2, .8, .2, 1); }
 .cp-item:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 18px 34px rgba(74, 42, 26, .26), 0 1px 2px rgba(74, 42, 26, .2); }
 .cp-item img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
 .cp-item .tag.tag-ltd { top: 71%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #2f7a60, var(--velvet, #1d5a45) 55%, #123d2f); }
+.cp-item img.fit ~ .tag.tag-ltd { top: 18px; }
+.cp-contact { text-decoration: none; cursor: pointer; }
+.cp-contact small { display: block; margin: -6px 6px 12px; font: 400 12.5px/1.45 var(--font-label); color: var(--copper-dark); }
+.cp-contact em { display: inline-block; margin-top: 6px; font: 500 10.5px/1 var(--font-label); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--velvet); }
+.cp-note { max-width: 760px; margin: 22px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(29, 90, 69, .08); font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.cp-note a { color: var(--velvet); font-weight: 600; }
 .cp-item img.fit { object-fit: contain; background: #eeebe6; }
 .cp-jump { margin-left: auto; display: flex; gap: 10px; }
 .cp-jump a { padding: 9px 16px; border-radius: 999px; background: var(--card); border: 1px solid rgba(168, 98, 60, .35); font: 500 11px/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--copper-dark); text-decoration: none; }
@@ -1525,33 +1531,38 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     </div>
   </section>
   <section class="cp-sec" id="cpLlaveros" aria-labelledby="cpLlaverosT">
-    <div class="cp-sec-head"><h3 id="cpLlaverosT">Llaveros</h3><span>6 piezas · S/ 35 cada uno</span></div>
+    <div class="cp-sec-head"><h3 id="cpLlaverosT">Llaveros</h3><span>6 piezas · S/ 25 cada uno</span></div>
     <div class="cp-grid">
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido rosado" data-price="35" data-desc="Osita tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido rosado, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido rosado" data-price="25" data-desc="Osita tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido rosado, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" alt="Llavero de osita tejida a crochet con vestido rosado y argolla dorada" class="fit" width="900" height="1200" loading="lazy">
-        <span>Osita de vestido rosado</span><b class="tag">S/ 35</b>
+        <span>Osita de vestido rosado</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido turquesa" data-price="35" data-desc="Osita café tejida a mano a crochet, con vestido turquesa y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido turquesa, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido turquesa" data-price="25" data-desc="Osita café tejida a mano a crochet, con vestido turquesa y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido turquesa, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" alt="Llavero de osita café tejida a crochet con vestido turquesa" class="fit" width="900" height="1200" loading="lazy">
-        <span>Osita de vestido turquesa</span><b class="tag">S/ 35</b>
+        <span>Osita de vestido turquesa</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido salmón" data-price="35" data-desc="Osita café oscuro tejida a mano a crochet, con vestido salmón y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido salmón, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido salmón" data-price="25" data-desc="Osita café oscuro tejida a mano a crochet, con vestido salmón y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido salmón, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" alt="Llavero de osita café oscuro tejida a crochet con vestido salmón" class="fit" width="900" height="1200" loading="lazy">
-        <span>Osita de vestido salmón</span><b class="tag">S/ 35</b>
+        <span>Osita de vestido salmón</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Oso con corazón" data-price="35" data-desc="Osito blanco tejido a mano a crochet, abrazando un corazón rojo." aria-label="Ver foto: Llavero · Oso con corazón, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Oso con corazón" data-price="25" data-desc="Osito blanco tejido a mano a crochet, abrazando un corazón rojo." aria-label="Ver foto: Llavero · Oso con corazón, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" alt="Llavero de osito blanco tejido a crochet abrazando un corazón rojo" class="fit" width="900" height="1200" loading="lazy">
-        <span>Oso con corazón</span><b class="tag">S/ 35</b>
+        <span>Oso con corazón</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Conejita de vestido rosado" data-price="35" data-desc="Conejita blanca tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Conejita de vestido rosado, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Conejita de vestido rosado" data-price="25" data-desc="Conejita blanca tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Conejita de vestido rosado, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" alt="Llavero de conejita blanca tejida a crochet con vestido rosado" class="fit" width="900" height="1200" loading="lazy">
-        <span>Conejita de vestido rosado</span><b class="tag">S/ 35</b>
+        <span>Conejita de vestido rosado</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Mariquita con flor" data-price="35" data-desc="Mariquita roja tejida a mano a crochet, con una margarita y argolla dorada." aria-label="Ver foto: Llavero · Mariquita con flor, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Mariquita con flor" data-price="25" data-desc="Mariquita roja tejida a mano a crochet, con una margarita y argolla dorada." aria-label="Ver foto: Llavero · Mariquita con flor, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" alt="Llavero de mariquita roja tejida a crochet con una margarita" class="fit" width="900" height="1200" loading="lazy">
-        <span>Mariquita con flor</span><b class="tag">S/ 35</b>
+        <span>Mariquita con flor</span><b class="tag">S/ 25</b><b class="tag tag-ltd">Pieza limitada</b>
       </button>
+      <a class="cp-item cp-contact" href="https://wa.me/51994970194?text=%C2%A1Hola%20MYA%20Manualidades%21%20Me%20interesan%20los%20llaveros%20tejidos.%20Quisiera%20ver%20los%20diferentes%20trajes%20y%20tonos%20de%20piel%20que%20tienen%20disponibles." target="_blank" rel="noopener" aria-label="Más modelos: Contáctanos para escoger entre los diferentes trajes, tonos de piel y más. Abre WhatsApp">
+        <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/36989ea3-f189-4be9-a89a-3bb7455344eb.jpg?v=1796072268&width=900" alt="Variedad de llaveros tejidos a crochet: ositas con vestidos de colores, ositos con corazón, mariquitas y conejita" class="fit" width="900" height="1200" loading="lazy">
+        <span>Más modelos</span><small>Contáctanos para escoger entre los diferentes trajes, tonos de piel y más.<br><em>Escríbenos por WhatsApp</em></small>
+      </a>
     </div>
+    <p class="cp-note">¿Te gustó otro color? Tenemos más modelos de llaveros: <a href="https://wa.me/51994970194?text=%C2%A1Hola%20MYA%20Manualidades%21%20Me%20interesan%20los%20llaveros%20tejidos.%20Quisiera%20ver%20los%20diferentes%20trajes%20y%20tonos%20de%20piel%20que%20tienen%20disponibles." target="_blank" rel="noopener">contáctanos por WhatsApp</a> para escoger entre los diferentes trajes, tonos de piel y más.</p>
   </section>
   <p class="cp-more">Pronto más piezas.</p>
 </dialog>
@@ -2107,7 +2118,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     if (c.dataset.catalog) { catPage.showModal(); catPage.scrollTop = 0; return; }
     openLb(c);
   }));
-  catPage.querySelectorAll('.cp-item').forEach((it) => it.addEventListener('click', () => openLb(it)));
+  catPage.querySelectorAll('.cp-item:not(.cp-contact)').forEach((it) => it.addEventListener('click', () => openLb(it)));
   document.getElementById('catClose').addEventListener('click', () => catPage.close());
   const closeLb = () => (lb.close ? lb.close() : lb.removeAttribute('open'));
   lb.addEventListener('close', () => viewer.stop());
