@@ -35,7 +35,19 @@ FILES = {
     'img/juego-mandala-cobre.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0ba0ccb8-8387-4c0c-a81d-005aaf7eb744.jpg?v=1795980968&width=900',
     'img/juego-flor-rosada.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900',
 }
-SPINS = {'img/jose-360/': 8}
+SPINS = {}
+# Vista 360°: fotos subidas a Archivos de Shopify, en orden de giro
+SPIN_URLS = {'img/nacimiento-360/': [
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM.jpg?v=1796075139&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_1.jpg?v=1796075141&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_2.jpg?v=1796075143&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_3.jpg?v=1796075143&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_4.jpg?v=1796075145&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_5.jpg?v=1796075147&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_6.jpg?v=1796075147&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_7.jpg?v=1796075149&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_8.jpg?v=1796075151&width=900',
+]}
 for base, n in SPINS.items():
     for k in range(n):
         ASSETS[f'{base}{k}.webp'] = 'mya-' + base.replace('img/', '').strip('/') + f'-{k}.webp'
@@ -49,13 +61,13 @@ def convert(src, view_switch):
     s = open(os.path.join(ROOT, src), encoding='utf-8').read()
     assert '{{' not in s and '{%' not in s, f'{src} already contains Liquid tags'
     # longest paths first so 'img/jose-360/0.webp' never half-matches
-    for local in sorted((k for k in ASSETS if not k.startswith('img/jose-360/')), key=len, reverse=True):
+    for local in sorted(ASSETS, key=len, reverse=True):
         s = s.replace(local, url(ASSETS[local]))
     for local, link in FILES.items():
         s = s.replace(local, link)
     frames = ',\n'.join(
-        '    "%s": [%s]' % (base, ', '.join('"%s"' % url(ASSETS[f'{base}{k}.webp']) for k in range(n)))
-        for base, n in SPINS.items())
+        '    "%s": [%s]' % (base, ', '.join('"%s"' % u for u in lst))
+        for base, lst in SPIN_URLS.items())
     head = ('<script>\n  window.MYA_SHOPIFY = true;\n'
             '  window.MYA_LOGIN_URL = {{ routes.account_login_url | json }};\n'
             '  window.MYA_LOGOUT_URL = {{ routes.account_logout_url | json }};\n'
@@ -97,7 +109,7 @@ def main():
     open(os.path.join(OUT, 'templates', 'page.mya-carta.liquid'), 'w', encoding='utf-8').write(carta)
     open(os.path.join(OUT, 'templates', 'page.mya-movil.liquid'), 'w', encoding='utf-8').write(movil)
     left = re.findall(r'["\'`(](?:img|lib)/[^"\'`)]+', carta + movil)
-    left = [x for x in left if 'jose-360/' not in x]
+    left = [x for x in left if '-360/' not in x]
     assert not left, f'unconverted paths: {left}'
     print(f'{len(ASSETS)} assets, 2 templates -> {OUT}')
 
