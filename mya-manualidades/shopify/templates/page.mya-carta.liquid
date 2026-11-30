@@ -326,6 +326,18 @@ dialog.lightbox::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: 
   color: var(--copper-dark);
 }
 .lb-buy { display: flex; align-items: center; gap: 14px; font-style: normal; }
+.lightbox:has(.lb-more[open]) img:not(.fr) { max-height: calc(92svh - 340px); }
+.lightbox:has(.lb-more[open]) .spin, .lightbox:has(.lb-more[open]) .m3d { width: min(calc(92vw - 24px), calc(92svh - 340px), 600px); }
+.lb-more { flex-basis: 100%; font: 400 14px/1.6 var(--font-label); font-style: normal; color: var(--ink); border-top: 1px solid rgba(168, 98, 60, .25); padding-top: 8px; }
+.lb-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--copper-dark); padding: 6px 0; }
+.lb-more summary::-webkit-details-marker { display: none; }
+.lb-more summary::after { content: "+"; font-size: 16px; letter-spacing: 0; color: var(--copper); }
+.lb-more[open] summary::after { content: "–"; }
+.lb-more summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+.lb-more p { margin: 6px 0 0; max-width: 60ch; }
+.lb-more .specs { list-style: none; margin: 8px 0 4px; padding: 0; font-size: 13px; color: var(--copper-dark); }
+.lb-more .specs li { padding: 2px 0 2px 16px; position: relative; }
+.lb-more .specs li::before { content: "✦"; position: absolute; left: 0; top: 5px; font-size: 10px; color: var(--copper); }
 .price {
   font-family: var(--font-display);
   font-style: normal;
@@ -1291,8 +1303,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     </svg>
 
     <div class="cards" id="cards">
-      <button class="card" type="button" id="cardA" data-full="{{ "mya-belen.webp" | asset_url }}" data-caption="Nacimiento navideño" data-variant="68197647319193" data-price="120" data-spin="img/jose-360/" data-spin-n="8" data-model="{{ "mya-modelo-3d.json" | asset_url }}" aria-label="Ver foto: Nacimiento navideño, S/ 120" tabindex="-1">
-        <img src="{{ "mya-belen.webp" | asset_url }}" alt="Nacimiento con María, José y el Niño, figuras hechas a mano con aureolas de filigrana dorada" width="768" height="1024">
+      <button class="card" type="button" id="cardA" data-full="{{ "mya-belen.webp" | asset_url }}" data-caption="Nacimiento navideño" data-variant="68197647319193" data-price="120" data-desc="Nacimiento hecho a mano en cerámica al frío, con aureolas tejidas al estilo peruano. Trae a la Sagrada Familia sobre su base: José, María y el Niño Jesús." data-specs="3 personajes: José, María y el Niño|Altura aprox.: 11.5 cm (base y personajes)|Diámetro de la base: 16 cm|Peso aprox.: 139 g" data-spin="img/jose-360/" data-spin-n="8" data-model="{{ "mya-modelo-3d.json" | asset_url }}" aria-label="Ver foto: Nacimiento navideño, S/ 120" tabindex="-1">
+        <img src="{{ "mya-belen.webp" | asset_url }}" alt="Nacimiento con José, María y el Niño hechos a mano en cerámica al frío, con aureolas tejidas" width="768" height="1024">
         <span>Nacimiento navideño</span>
         <b class="tag">S/ 120</b>
       </button>
@@ -1464,73 +1476,73 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     <nav class="cp-jump" aria-label="Ir a"><a href="#cpJuegos">Dijes y aretes</a><a href="#cpLlaveros">Llaveros</a></nav>
   </header>
   <section class="cp-sec" id="cpJuegos" aria-labelledby="cpJuegosT">
-    <div class="cp-sec-head"><h3 id="cpJuegosT">Juegos de dije y aretes</h3><span>17 piezas · S/ 25 cada uno</span></div>
+    <div class="cp-sec-head"><h3 id="cpJuegosT">Juegos de dijes y aretes</h3><span>17 piezas · S/ 25 cada uno</span></div>
     <div class="cp-grid">
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900" data-caption="Juego dije y aretes · Flores celestes" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flores celestes, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900" data-caption="Juego de dijes y aretes · Flores celestes" data-price="25" data-desc="Dije de tres flores tejidas a mano en alambre dorado con perlas celestes, cadena y aretes a juego." aria-label="Ver foto: Juego de dijes y aretes · Flores celestes, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900" alt="Juego de dije de tres flores tejidas en alambre con perlas celestes y aretes de flor a juego" width="900" height="1200" loading="lazy">
         <span>Flores celestes</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/33701589-4c60-461e-b321-a438172e6125.jpg?v=1795980968&width=900" data-caption="Juego dije y aretes · Corazón dorado" data-price="25" aria-label="Ver foto: Juego dije y aretes · Corazón dorado, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/33701589-4c60-461e-b321-a438172e6125.jpg?v=1795980968&width=900" data-caption="Juego de dijes y aretes · Corazón dorado" data-price="25" data-desc="Corazón tejido a mano en alambre dorado con una esferita azul, cadena y aretes a juego." aria-label="Ver foto: Juego de dijes y aretes · Corazón dorado, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/33701589-4c60-461e-b321-a438172e6125.jpg?v=1795980968&width=900" alt="Juego de dije de corazón tejido en alambre dorado con esfera azul y aretes de esfera a juego" width="900" height="1200" loading="lazy">
         <span>Corazón dorado</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/df200d3b-daa0-4df6-ad8f-6627794630a2.jpg?v=1795980968&width=900" data-caption="Juego dije y aretes · Mandala celeste" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala celeste, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/df200d3b-daa0-4df6-ad8f-6627794630a2.jpg?v=1795980968&width=900" data-caption="Juego de dijes y aretes · Mandala celeste" data-price="25" data-desc="Mandala tejido a mano en alambre dorado con cristales celestes, cadena y aretes de flor a juego." aria-label="Ver foto: Juego de dijes y aretes · Mandala celeste, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/df200d3b-daa0-4df6-ad8f-6627794630a2.jpg?v=1795980968&width=900" alt="Juego de dije redondo tipo mandala tejido en alambre dorado con cristales celestes y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Mandala celeste</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0ba0ccb8-8387-4c0c-a81d-005aaf7eb744.jpg?v=1795980968&width=900" data-caption="Juego dije y aretes · Mandala cobre y verde" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala cobre y verde, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0ba0ccb8-8387-4c0c-a81d-005aaf7eb744.jpg?v=1795980968&width=900" data-caption="Juego de dijes y aretes · Mandala cobre y verde" data-price="25" data-desc="Mandala tejido a mano en alambre de cobre con cristales verdes y celestes, cadena y aretes a juego." aria-label="Ver foto: Juego de dijes y aretes · Mandala cobre y verde, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0ba0ccb8-8387-4c0c-a81d-005aaf7eb744.jpg?v=1795980968&width=900" alt="Juego de dije redondo tejido en alambre de cobre con cristales verdes y celestes y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Mandala cobre y verde</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900" data-caption="Juego dije y aretes · Flor rosada" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor rosada, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900" data-caption="Juego de dijes y aretes · Flor rosada" data-price="25" data-desc="Flor tejida a mano en alambre dorado con un cristal rosado, cadena y aretes a juego." aria-label="Ver foto: Juego de dijes y aretes · Flor rosada, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/43979152-0862-43d2-bd60-7bd3c7b9e8df.jpg?v=1795980967&width=900" alt="Juego de dije de flor tejida en alambre dorado con cristal rosado y aretes a juego" width="900" height="1200" loading="lazy">
         <span>Flor rosada</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.36_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Mandala de cobre" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala de cobre, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.36_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Mandala de cobre" data-price="25" data-desc="Dije redondo tejido a mano en alambre de cobre, cadena y aretes de florcita a juego." aria-label="Ver foto: Juego de dijes y aretes · Mandala de cobre, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.36_PM.jpg?v=1795982327&width=900" alt="Juego de dije redondo tejido en alambre de cobre y aretes de florcita" width="900" height="1200" loading="lazy">
         <span>Mandala de cobre</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.34_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Mandala dorado" data-price="25" aria-label="Ver foto: Juego dije y aretes · Mandala dorado, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.34_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Mandala dorado" data-price="25" data-desc="Dije redondo calado, tejido a mano en alambre dorado, con cadena y aretes de florcita." aria-label="Ver foto: Juego de dijes y aretes · Mandala dorado, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.34_PM.jpg?v=1795982327&width=900" alt="Juego de dije redondo calado tejido en alambre dorado y aretes de florcita" width="900" height="1200" loading="lazy">
         <span>Mandala dorado</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Sol dorado y celeste" data-price="25" aria-label="Ver foto: Juego dije y aretes · Sol dorado y celeste, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Sol dorado y celeste" data-price="25" data-desc="Dije redondo tejido a mano en alambre dorado con centro celeste, cadena y aretes de flor." aria-label="Ver foto: Juego de dijes y aretes · Sol dorado y celeste, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM.jpg?v=1795982327&width=900" alt="Juego de dije redondo tejido en alambre dorado con centro celeste y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Sol dorado y celeste</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.45_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Flor de cobre y cristal azul" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor de cobre y cristal azul, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.45_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Flor de cobre y cristal azul" data-price="25" data-desc="Flor tejida a mano en alambre de cobre con un cristal azul al centro, cadena y aretes a juego." aria-label="Ver foto: Juego de dijes y aretes · Flor de cobre y cristal azul, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.45_PM.jpg?v=1795982327&width=900" alt="Juego de dije de flor tejida en alambre de cobre con cristal azul y aretes a juego" width="900" height="1200" loading="lazy">
         <span>Flor de cobre y cristal azul</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.46_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Aros de cobre con perlas" data-price="25" aria-label="Ver foto: Juego dije y aretes · Aros de cobre con perlas, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.46_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Aros de cobre con perlas" data-price="25" data-desc="Flor y aro tejidos a mano en alambre de cobre con perlitas, cadena y aretes colgantes a juego." aria-label="Ver foto: Juego de dijes y aretes · Aros de cobre con perlas, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.46_PM.jpg?v=1795982327&width=900" alt="Juego de dije de flor y aro tejidos en alambre de cobre con perlitas y aretes colgantes" width="900" height="1200" loading="lazy">
         <span>Aros de cobre con perlas</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM_1.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Flor y hoja de cobre" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor y hoja de cobre, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM_1.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Flor y hoja de cobre" data-price="25" data-desc="Flor de cobre con hoja colgante tejida a mano, cadena y aretes de flor." aria-label="Ver foto: Juego de dijes y aretes · Flor y hoja de cobre, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM_1.jpg?v=1795982327&width=900" alt="Juego de dije de flor de cobre con hoja colgante y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Flor y hoja de cobre</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM_1.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Flor con perla y hoja" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor con perla y hoja, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM_1.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Flor con perla y hoja" data-price="25" data-desc="Flor de cobre con perla al centro y hoja colgante, cadena y aretes de flor con perla." aria-label="Ver foto: Juego de dijes y aretes · Flor con perla y hoja, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.43_PM_1.jpg?v=1795982327&width=900" alt="Juego de dije de flor de cobre con perla y hoja colgante, aretes de flor con perla" width="900" height="1200" loading="lazy">
         <span>Flor con perla y hoja</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.44_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Flor y hoja rojiza" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor y hoja rojiza, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.44_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Flor y hoja rojiza" data-price="25" data-desc="Flor y hoja tejidas a mano en alambre de cobre rojizo, cadena y aretes de flor." aria-label="Ver foto: Juego de dijes y aretes · Flor y hoja rojiza, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.44_PM.jpg?v=1795982327&width=900" alt="Juego de dije de flor y hoja tejidas en alambre de cobre rojizo y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Flor y hoja rojiza</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Florcita dorada" data-price="25" aria-label="Ver foto: Juego dije y aretes · Florcita dorada, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Florcita dorada" data-price="25" data-desc="Florcita tejida a mano en alambre dorado con una piedrita colgante, cadena y aretes redondos." aria-label="Ver foto: Juego de dijes y aretes · Florcita dorada, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.40_PM.jpg?v=1795982327&width=900" alt="Juego de dije de florcita dorada con piedrita colgante y aretes redondos" width="900" height="1200" loading="lazy">
         <span>Florcita dorada</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Flor dorada con perla" data-price="25" aria-label="Ver foto: Juego dije y aretes · Flor dorada con perla, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Flor dorada con perla" data-price="25" data-desc="Florcita dorada con perla colgante, cadena y aretes de flor con perla." aria-label="Ver foto: Juego de dijes y aretes · Flor dorada con perla, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM.jpg?v=1795982327&width=900" alt="Juego de dije de florcita dorada con perla colgante y aretes de flor con perla" width="900" height="1200" loading="lazy">
         <span>Flor dorada con perla</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM_1.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Rombos dorados" data-price="25" aria-label="Ver foto: Juego dije y aretes · Rombos dorados, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM_1.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Rombos dorados" data-price="25" data-desc="Dos rombos tejidos a mano en alambre dorado, cadena y aretes de flor." aria-label="Ver foto: Juego de dijes y aretes · Rombos dorados, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.33_PM_1.jpg?v=1795982327&width=900" alt="Juego de dije de dos rombos tejidos en alambre dorado y aretes de flor" width="900" height="1200" loading="lazy">
         <span>Rombos dorados</span><b class="tag">S/ 25</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.42_PM.jpg?v=1795982327&width=900" data-caption="Juego dije y aretes · Rombo con cristal" data-price="25" aria-label="Ver foto: Juego dije y aretes · Rombo con cristal, S/ 25">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.42_PM.jpg?v=1795982327&width=900" data-caption="Juego de dijes y aretes · Rombo con cristal" data-price="25" data-desc="Rombo tejido a mano en alambre dorado con un cristal blanco, cadena y aretes de cristal." aria-label="Ver foto: Juego de dijes y aretes · Rombo con cristal, S/ 25">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.42_PM.jpg?v=1795982327&width=900" alt="Juego de dije de rombo dorado con cristal blanco y aretes de cristal" width="900" height="1200" loading="lazy">
         <span>Rombo con cristal</span><b class="tag">S/ 25</b>
       </button>
@@ -1539,27 +1551,27 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   <section class="cp-sec" id="cpLlaveros" aria-labelledby="cpLlaverosT">
     <div class="cp-sec-head"><h3 id="cpLlaverosT">Llaveros</h3><span>6 piezas · S/ 35 cada uno</span></div>
     <div class="cp-grid">
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido rosado" data-price="35" aria-label="Ver foto: Llavero · Osita de vestido rosado, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido rosado" data-price="35" data-desc="Osita tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido rosado, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM.jpg?v=1795982327&width=900" alt="Llavero de osita tejida a crochet con vestido rosado y argolla dorada" class="fit" width="900" height="1200" loading="lazy">
         <span>Osita de vestido rosado</span><b class="tag">S/ 35</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido turquesa" data-price="35" aria-label="Ver foto: Llavero · Osita de vestido turquesa, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido turquesa" data-price="35" data-desc="Osita café tejida a mano a crochet, con vestido turquesa y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido turquesa, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM_1.jpg?v=1795982327&width=900" alt="Llavero de osita café tejida a crochet con vestido turquesa" class="fit" width="900" height="1200" loading="lazy">
         <span>Osita de vestido turquesa</span><b class="tag">S/ 35</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido salmón" data-price="35" aria-label="Ver foto: Llavero · Osita de vestido salmón, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Osita de vestido salmón" data-price="35" data-desc="Osita café oscuro tejida a mano a crochet, con vestido salmón y argolla dorada." aria-label="Ver foto: Llavero · Osita de vestido salmón, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.50_PM.jpg?v=1795982327&width=900" alt="Llavero de osita café oscuro tejida a crochet con vestido salmón" class="fit" width="900" height="1200" loading="lazy">
         <span>Osita de vestido salmón</span><b class="tag">S/ 35</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Oso con corazón" data-price="35" aria-label="Ver foto: Llavero · Oso con corazón, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Oso con corazón" data-price="35" data-desc="Osito blanco tejido a mano a crochet, abrazando un corazón rojo." aria-label="Ver foto: Llavero · Oso con corazón, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.53_PM.jpg?v=1795982327&width=900" alt="Llavero de osito blanco tejido a crochet abrazando un corazón rojo" class="fit" width="900" height="1200" loading="lazy">
         <span>Oso con corazón</span><b class="tag">S/ 35</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Conejita de vestido rosado" data-price="35" aria-label="Ver foto: Llavero · Conejita de vestido rosado, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" data-caption="Llavero · Conejita de vestido rosado" data-price="35" data-desc="Conejita blanca tejida a mano a crochet, con vestido rosado y argolla dorada." aria-label="Ver foto: Llavero · Conejita de vestido rosado, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.48_PM_1.jpg?v=1795982327&width=900" alt="Llavero de conejita blanca tejida a crochet con vestido rosado" class="fit" width="900" height="1200" loading="lazy">
         <span>Conejita de vestido rosado</span><b class="tag">S/ 35</b>
       </button>
-      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Mariquita con flor" data-price="35" aria-label="Ver foto: Llavero · Mariquita con flor, S/ 35">
+      <button class="cp-item" type="button" data-full="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" data-caption="Llavero · Mariquita con flor" data-price="35" data-desc="Mariquita roja tejida a mano a crochet, con una margarita y argolla dorada." aria-label="Ver foto: Llavero · Mariquita con flor, S/ 35">
         <img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-28_at_5.05.51_PM.jpg?v=1795982327&width=900" alt="Llavero de mariquita roja tejida a crochet con una margarita" class="fit" width="900" height="1200" loading="lazy">
         <span>Mariquita con flor</span><b class="tag">S/ 35</b>
       </button>
@@ -1588,6 +1600,11 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
         <strong class="price" id="lbPrice"></strong>
         <button class="buy-btn" id="buyBtn" type="button">Comprar</button>
       </span>
+      <details class="lb-more" id="lbMore">
+        <summary>Descripción y detalles</summary>
+        <p id="lbDesc"></p>
+        <ul class="specs" id="lbSpecs"></ul>
+      </details>
     </figcaption>
   </figure>
   <button class="lb-close" id="lbClose" type="button" aria-label="Cerrar foto">×</button>
@@ -2085,11 +2102,25 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   const lbImg = document.getElementById('lbImg');
   const lbCap = document.getElementById('lbCap');
   let current = null;
+  // Detalles que se muestran al abrir una pieza. Una pieza puede traer los suyos en specs: [...]
+  const DETALLES = {
+    juegos: ['Incluye: dije con cadena y un par de aretes', 'Tejido a mano en alambre'],
+    llaveros: ['Tejido a mano a crochet', 'Con argolla dorada para tus llaves'],
+  };
   const catPage = document.getElementById('catPage');
   function openLb(c) {
     lbImg.src = c.dataset.full;
     lbImg.alt = c.querySelector('img').alt;
     lbCap.textContent = c.dataset.caption;
+    const cat = /^Llavero/.test(c.dataset.caption) ? 'llaveros' : /^Juego/.test(c.dataset.caption) ? 'juegos' : '';
+    const specs = c.dataset.specs ? c.dataset.specs.split('|') : (DETALLES[cat] || []);
+    document.getElementById('lbDesc').textContent = c.dataset.desc || '';
+    const ul = document.getElementById('lbSpecs');
+    ul.innerHTML = '';
+    specs.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    const more = document.getElementById('lbMore');
+    more.hidden = !c.dataset.desc && !specs.length;
+    more.open = false;
     document.getElementById('lbPrice').textContent = 'S/ ' + c.dataset.price;
     current = c;
     viewer.load(c.dataset.spin ? { base: c.dataset.spin, n: Number(c.dataset.spinN) } : null, c.dataset.caption, c.dataset.model);
