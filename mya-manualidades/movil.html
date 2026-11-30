@@ -16,7 +16,7 @@
   --paper-deep: #ddd6cb;
   --copper: #a8623c;
   --copper-dark: #6e3a22;
-  --velvet: #1d5a45;
+  --velvet: #8e1b26;
   --ink: #4a2a1a;
   --card: #faf8f4;
   --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
@@ -266,11 +266,11 @@ body::before {
 .cat-intro { margin: -2px 0 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
 .cat-intro p { margin: 0; }
 .cat-intro .cat-gift { margin-top: 8px; padding: 8px 12px; border-left: 3px solid var(--copper); background: rgba(168, 98, 60, .08); font-size: 12.5px; color: var(--copper-dark); }
-.item .tag.tag-ltd { top: 64%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #2f7a60, var(--velvet, #1d5a45) 55%, #123d2f); }
+.item .tag.tag-ltd { top: 64%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #b8323d, var(--velvet, #8e1b26) 55%, #4d0c14); }
 .item img.fit ~ .tag.tag-ltd { top: 16px; }
 .item-contact { text-decoration: none; color: inherit; }
 .item-contact-txt { display: block; padding: 0 4px 2px; font-size: 12px; line-height: 1.45; color: var(--copper-dark); text-align: left; }
-.cat-note { margin: 18px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(29, 90, 69, .08); font-size: 13px; line-height: 1.55; color: var(--ink); }
+.cat-note { margin: 18px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(142, 27, 38, .08); font-size: 13px; line-height: 1.55; color: var(--ink); }
 .item img.fit { object-fit: contain; background: #eeebe6; }
 .item:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
 .item img {
@@ -350,7 +350,7 @@ dialog.sheet[open] { animation: fade .3s ease; }
   box-shadow: 0 12px 28px rgba(74, 42, 26, .25);
 }
 .sheet-text { text-align: center; padding-top: 16px; }
-.sheet .spin, .sheet .m3d { width: min(52svh, 520px, 100%); }
+.sheet .spin, .sheet .m3d { width: min(calc(60svh * .75), 420px, 100%); }
 .sheet .m3d-hint, .sheet .spin-hint { bottom: 30px; }
 .sheet .view-tabs { left: 50%; transform: translateX(-50%); top: auto; bottom: -18px; }
 .sheet .media { margin-bottom: 14px; }
@@ -724,7 +724,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
 .view-tabs button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .spin {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
@@ -736,7 +736,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
   -webkit-user-select: none;
 }
 .spin:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-.spin img.fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; max-width: none; }
+.spin img.fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; max-width: none; }
 .spin-hint {
   position: absolute;
   left: 50%;
@@ -791,7 +791,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
 .spin-arrow.r { right: 10px; }
 .spin-arrow:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 
-/* ---------- thank-you: the green velvet fills the screen ---------- */
+/* ---------- thank-you: the red velvet fills the screen ---------- */
 .thanks {
   position: fixed;
   inset: 0;
@@ -799,7 +799,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
   overflow: auto;
   color: #f6ede3;
   background:
-    radial-gradient(120% 90% at 30% 35%, #2a7559 0%, #17503d 55%, #0d3326 100%);
+    radial-gradient(120% 90% at 30% 35%, #b02a36 0%, #7a1420 55%, #3d0a10 100%);
   display: grid;
   align-items: center;
   padding-block: calc(28px + env(safe-area-inset-top, 0px)) calc(28px + env(safe-area-inset-bottom, 0px));

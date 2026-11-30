@@ -29,7 +29,7 @@
   --paper-deep: #ddd6cb;
   --copper: #a8623c;
   --copper-dark: #6e3a22;
-  --velvet: #1d5a45;
+  --velvet: #8e1b26;
   --ink: #4a2a1a;
   --card: #faf8f4;
   --font-display: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
@@ -61,7 +61,7 @@ body {
 
 /* ---------- stage (500 x 430 logo units) ---------- */
 .stage {
-  --W: min(92vw, 560px, 56svh);
+  --W: min(92vw, 560px, 49svh);
   --u: calc(var(--W) / 500);
   position: relative;
   width: var(--W);
@@ -304,7 +304,7 @@ dialog.lightbox::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: 
   border-radius: 4px;
   box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
 }
-.lightbox .spin, .lightbox .m3d { width: min(calc(92vw - 24px), calc(92svh - 120px), 600px); }
+.lightbox .spin, .lightbox .m3d { width: min(calc(92vw - 24px), calc((92svh - 120px) * .75), 600px); }
 .lightbox img:not(.fr) {
   display: block;
   max-width: 100%;
@@ -327,7 +327,7 @@ dialog.lightbox::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: 
 }
 .lb-buy { display: flex; align-items: center; gap: 14px; font-style: normal; }
 .lightbox:has(.lb-more[open]) img:not(.fr) { max-height: calc(92svh - 340px); }
-.lightbox:has(.lb-more[open]) .spin, .lightbox:has(.lb-more[open]) .m3d { width: min(calc(92vw - 24px), calc(92svh - 340px), 600px); }
+.lightbox:has(.lb-more[open]) .spin, .lightbox:has(.lb-more[open]) .m3d { width: min(calc(92vw - 24px), calc((92svh - 340px) * .75), 600px); }
 .lb-more { flex-basis: 100%; font: 400 14px/1.6 var(--font-label); font-style: normal; color: var(--ink); border-top: 1px solid rgba(168, 98, 60, .25); padding-top: 8px; }
 .lb-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--font-label); letter-spacing: .18em; text-transform: uppercase; color: var(--copper-dark); padding: 6px 0; }
 .lb-more summary::-webkit-details-marker { display: none; }
@@ -422,12 +422,12 @@ dialog.catpage[open] { animation: cpIn .45s cubic-bezier(.2, .8, .2, 1); }
 .cp-item:nth-child(even) { transform: rotate(1deg); }
 .cp-item:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 18px 34px rgba(74, 42, 26, .26), 0 1px 2px rgba(74, 42, 26, .2); }
 .cp-item img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
-.cp-item .tag.tag-ltd { top: 71%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #2f7a60, var(--velvet, #1d5a45) 55%, #123d2f); }
+.cp-item .tag.tag-ltd { top: 71%; right: auto; left: -4px; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding: 7px 18px 7px 14px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(135deg, #b8323d, var(--velvet, #8e1b26) 55%, #4d0c14); }
 .cp-item img.fit ~ .tag.tag-ltd { top: 18px; }
 .cp-contact { text-decoration: none; cursor: pointer; }
 .cp-contact small { display: block; margin: -6px 6px 12px; font: 400 12.5px/1.45 var(--font-label); color: var(--copper-dark); }
 .cp-contact em { display: inline-block; margin-top: 6px; font: 500 10.5px/1 var(--font-label); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--velvet); }
-.cp-note { max-width: 760px; margin: 22px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(29, 90, 69, .08); font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+.cp-note { max-width: 760px; margin: 22px 0 0; padding: 10px 14px; border-left: 3px solid var(--velvet); background: rgba(142, 27, 38, .08); font-size: 13.5px; line-height: 1.55; color: var(--ink); }
 .cp-note a { color: var(--velvet); font-weight: 600; }
 .cp-item img.fit { object-fit: contain; background: #eeebe6; }
 .cp-jump { margin-left: auto; display: flex; gap: 10px; }
@@ -709,7 +709,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
 .view-tabs button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .spin {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   max-width: 100%;
   margin: 0 auto;
   overflow: hidden;
@@ -721,7 +721,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
   -webkit-user-select: none;
 }
 .spin:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-.spin img.fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; max-width: none; }
+.spin img.fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; max-width: none; }
 .spin-hint {
   position: absolute;
   left: 50%;
@@ -776,7 +776,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
 .spin-arrow.r { right: 10px; }
 .spin-arrow:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 
-/* ---------- thank-you: the green velvet fills the screen ---------- */
+/* ---------- thank-you: the red velvet fills the screen ---------- */
 .thanks {
   position: fixed;
   inset: 0;
@@ -784,7 +784,7 @@ dialog.shop::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blur
   overflow: auto;
   color: #f6ede3;
   background:
-    radial-gradient(120% 90% at 30% 35%, #2a7559 0%, #17503d 55%, #0d3326 100%);
+    radial-gradient(120% 90% at 30% 35%, #b02a36 0%, #7a1420 55%, #3d0a10 100%);
   display: grid;
   align-items: center;
   padding-block: calc(28px + env(safe-area-inset-top, 0px)) calc(28px + env(safe-area-inset-bottom, 0px));
@@ -1292,9 +1292,9 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     <svg class="pocket" viewBox="0 0 500 430" aria-hidden="true">
       <defs>
         <radialGradient id="velvetIn" cx="50%" cy="20%" r="85%">
-          <stop offset="0" stop-color="#0d3326"/>
-          <stop offset=".55" stop-color="#17503d"/>
-          <stop offset="1" stop-color="#226650"/>
+          <stop offset="0" stop-color="#3d0a10"/>
+          <stop offset=".55" stop-color="#7a1420"/>
+          <stop offset="1" stop-color="#9c1f2b"/>
         </radialGradient>
         <filter id="pile" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="t"/>
@@ -1338,8 +1338,8 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       <svg class="face back" viewBox="140 54 195 250">
         <defs>
           <linearGradient id="velvetOut" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="#14473a"/>
-            <stop offset="1" stop-color="#2a7559"/>
+            <stop offset="0" stop-color="#5e0f18"/>
+            <stop offset="1" stop-color="#b02a36"/>
           </linearGradient>
         </defs>
         <polygon points="140,304 146,258 230,54 252,54 335,304" fill="url(#velvetOut)" filter="url(#pile)"/>
