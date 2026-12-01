@@ -374,25 +374,27 @@ dialog.sheet[open] { animation: fade .3s ease; }
 .specs li { padding: 3px 0 3px 16px; position: relative; }
 .specs li::before { content: "✦"; position: absolute; left: 0; color: var(--copper); font-size: 10px; top: 6px; }
 .sheet-text .ship { font-size: 12px; letter-spacing: .08em; color: var(--copper); }
-.sheet-actions { display: flex; justify-content: center; margin-top: 18px; }
+.sheet-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; padding-bottom: 6px; }
+.sheet-back { font-size: 12px; }
 .sheet-actions .buy-btn { padding: 15px 34px; font-size: 13px; }
 .sheet .fadeup { animation: fadeup .5s ease .25s both; }
 @keyframes fadeup { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .sheet-close {
-  position: absolute;
+  position: sticky;
   top: 12px;
-  right: 12px;
+  float: right;
+  margin: 12px 12px -48px 0;
   width: 36px;
   height: 36px;
   border-radius: 50%;
   border: 0;
-  background: rgba(250, 248, 244, .9);
-  color: var(--copper-dark);
-  font-size: 20px;
+  background: var(--copper);
+  color: var(--card);
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
-  z-index: 2;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .3);
+  z-index: 5;
 }
 .sheet-close:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .fly {
@@ -1485,7 +1487,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       <p id="sheetDesc"></p>
       <ul class="specs" id="sheetSpecs" hidden></ul>
       <p class="ship">Envío por Shalom a todo el Perú: recoges en la agencia (no hacemos entregas a domicilio) y pagas el envío al recoger<br>Preparación: 7 a 10 días hábiles · despachamos lunes, jueves y viernes</p>
-      <div class="sheet-actions"><button class="buy-btn" id="buyBtn" type="button">Comprar</button></div>
+      <div class="sheet-actions"><button class="buy-btn" id="buyBtn" type="button">Comprar</button><button class="ghost-btn sheet-back" id="sheetBack" type="button">Seguir mirando</button></div>
     </div>
   </div>
 </dialog>
@@ -2069,6 +2071,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   const closeLb = () => sheet.close();
   sheet.addEventListener('close', () => viewer.stop());
   document.getElementById('sheetClose').addEventListener('click', closeLb);
+  document.getElementById('sheetBack').addEventListener('click', closeLb);
   sheet.addEventListener('click', (e) => { if (e.target === sheet) closeLb(); });
 
   // ---------- cuentas: Google / Apple ----------

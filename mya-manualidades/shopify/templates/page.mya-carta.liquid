@@ -390,6 +390,18 @@ dialog.lightbox::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: 
 .buy-btn:disabled, .buy-btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; pointer-events: none; }
 a.buy-btn { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 a.buy-btn svg { width: 16px; height: 16px; flex: none; }
+@media (min-width: 860px) {
+  dialog.lightbox { max-width: min(94vw, 1080px); }
+  .lightbox figure { display: grid; grid-template-columns: auto minmax(270px, 330px); column-gap: 28px; align-items: start; padding: 14px; }
+  .lightbox figure > img, .lightbox figure > .spin, .lightbox figure > .m3d { grid-column: 1; grid-row: 1; }
+  .lightbox img:not(.fr), .lightbox:has(.lb-more[open]) img:not(.fr) { max-height: calc(92svh - 28px); }
+  .lightbox .spin, .lightbox .m3d, .lightbox:has(.lb-more[open]) .spin, .lightbox:has(.lb-more[open]) .m3d { width: min(calc(94vw - 400px), calc((92svh - 28px) * .75), 600px); }
+  .lightbox figcaption { grid-column: 2; grid-row: 1; flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 14px; padding: 18px 2px 8px; max-height: calc(92svh - 28px); overflow-y: auto; font-size: 26px; line-height: 1.2; }
+  .lb-buy { justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid rgba(168, 98, 60, .25); }
+  .lb-more { border-top: 0; padding-top: 0; }
+  .lb-more summary { pointer-events: none; padding-top: 0; }
+  .lb-more summary::after { display: none; }
+}
 .lb-close {
   position: absolute;
   top: -14px;
@@ -2146,7 +2158,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     specs.forEach((t) => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
     const more = document.getElementById('lbMore');
     more.hidden = !c.dataset.desc && !specs.length;
-    more.open = false;
+    more.open = true;
     document.getElementById('lbPrice').textContent = 'S/ ' + c.dataset.price;
     current = c;
     viewer.load(c.dataset.spin ? { base: c.dataset.spin, n: Number(c.dataset.spinN) } : null, c.dataset.caption, c.dataset.model);
