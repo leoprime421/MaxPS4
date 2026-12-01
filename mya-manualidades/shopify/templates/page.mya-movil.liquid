@@ -1372,7 +1372,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     <p><b>2. Productos.</b> Todas nuestras piezas son hechas a mano, por eso cada una puede tener pequeñas diferencias de color, forma o acabado frente a las fotos, sin que eso sea un defecto.</p>
     <p><b>3. Precios.</b> Los precios están en soles (S/). El envío por Shalom lo pagas en la agencia al recoger tu pedido; las compras desde S/ 220 tienen envío gratis.</p>
     <p><b>4. Pedidos.</b> El pedido queda confirmado cuando recibimos el pago completo. Si una pieza se agota, te avisamos y te devolvemos el dinero o te ofrecemos otra.</p>
-    <p><b>5. Pagos.</b> Por ahora aceptamos Yape y Plin. Con Yape o Plin debes enviarnos la captura del pago por WhatsApp. Nunca te pediremos los números de tu tarjeta por chat ni por correo.</p>
+    <p><b>5. Pagos.</b> Por ahora aceptamos Yape y Plin. Primero nos escribes por WhatsApp; te confirmamos la disponibilidad y te indicamos cómo pagar con Yape o Plin. Luego nos envías la captura del pago. Nunca te pediremos los números de tu tarjeta por chat ni por correo.</p>
     <p><b>6. Comprobante de pago.</b> Emitimos boleta de venta electrónica por cada compra. Si la compra supera S/ 700, necesitamos tu nombre y DNI.</p>
     <p><b>7. Envíos.</b> No hacemos entregas a domicilio: enviamos por Shalom y recoges tu pedido en la agencia de tu ciudad con tu DNI. Preparamos tu pedido en 7 a 10 días hábiles y despachamos los lunes, jueves y viernes. Llega en 1 a 2 días hábiles a Cusco, 2 a 7 al resto del Perú y hasta 10 a zonas de selva o alejadas. Debes grabar un video sin cortes al abrir tu paquete; sin ese video no podemos atender reclamos por daños del transporte.</p>
     <p><b>8. Cambios y devoluciones.</b> Si tu pieza llega dañada y nos envías el video de apertura en un máximo de 48 horas, te la reponemos gratis; si no podemos reponerla, te devolvemos el dinero en un máximo de 7 días hábiles. Aceptamos cambios dentro de los 7 días si la pieza está sin uso y en su empaque; esos envíos corren por tu cuenta.</p>
@@ -1454,10 +1454,11 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       <pre class="msg" id="lrText"></pre>
       <div class="done-actions">
         <a class="ghost-btn" id="lrMailto" href="#">Enviarme una copia a mi correo</a>
+        <button class="ghost-btn" id="lrDownload" type="button">Descargar constancia</button>
         <button class="ghost-btn" id="lrCopy" type="button">Copiar hoja</button>
         <button class="buy-btn" id="lrBack" type="button">Listo</button>
       </div>
-      <p class="libro-note">Guarda una copia: tócala en "Copiar hoja" o envíatela a tu correo. Si tienes algún problema, escríbenos a myamanualidades2026@gmail.com.</p>
+      <p class="libro-note">Guarda tu copia: descárgala, cópiala o envíatela a tu correo. Si tienes algún problema, escríbenos a myamanualidades2026@gmail.com.</p>
     </div>
   </div>
 </dialog>
@@ -2898,11 +2899,23 @@ Respuesta del proveedor: en un plazo máximo de 15 días hábiles.`;
       document.getElementById('lrNumDone').textContent = saved.num;
       document.getElementById('lrMailto').href = saved.href;
       document.getElementById('lrDoneTitle').textContent = 'Tu reclamo fue enviado';
-      document.getElementById('lrDoneMsg').innerHTML = 'Recibimos tu hoja de reclamación. Te responderemos en un plazo máximo de 15 días hábiles al correo o teléfono que dejaste.';
+      document.getElementById('lrDoneMsg').innerHTML = `Recibimos tu hoja de reclamación <b>N.° ${saved.num}</b>. Ya se descargó una copia en tu dispositivo y te enviaremos la confirmación a tu correo. Te responderemos en un plazo máximo de 15 días hábiles.`;
+      lrDownload(saved.text, saved.num);
       libroForm.hidden = true; libroDone.hidden = false;
       libro.showModal();
     }
   }
+  // Constancia para el consumidor: archivo de texto con la hoja completa
+  function lrDownload(text, num) {
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['COPIA PARA EL CONSUMIDOR\n\n' + text], { type: 'text/plain;charset=utf-8' }));
+      a.download = `Reclamo-${num}.txt`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    } catch (_) { /* descarga bloqueada: queda el botón */ }
+  }
+  document.getElementById('lrDownload').addEventListener('click', () => lrDownload(document.getElementById('lrText').textContent, lrNum));
   const lrCopy = document.getElementById('lrCopy');
   lrCopy.addEventListener('click', () => {
     const t = document.getElementById('lrText');
