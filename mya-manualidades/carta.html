@@ -135,7 +135,33 @@ body {
   border-radius: calc(var(--u) * 1.5);
   max-width: 100%;
 }
-.card span {
+.card .collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--u) * 3);
+  aspect-ratio: 3 / 4;
+  position: relative;
+  border-radius: calc(var(--u) * 1.5);
+  overflow: hidden;
+  line-height: normal;
+}
+.card .collage img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; }
+.card .collage-count {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 8);
+  transform: translateX(-50%);
+  padding: calc(var(--u) * 4) calc(var(--u) * 10);
+  border-radius: 999px;
+  background: rgba(250, 248, 244, .92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+  font: 600 max(9px, calc(var(--u) * 12))/1 var(--font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--copper-dark);
+  white-space: nowrap;
+}
+.card > span:not(.collage) {
   display: block;
   font-family: var(--font-display);
   font-style: italic;
@@ -1305,10 +1331,10 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
         <span>Nacimiento navideño</span>
         <b class="tag">S/ 120</b>
       </button>
-      <button class="card" type="button" id="cardB" data-catalog="1" aria-label="Ver catálogo: dijes y aretes, desde S/ 25" tabindex="-1">
-        <img src="img/juego-flores-celestes.webp" alt="Juego de dije de tres flores tejidas en alambre con perlas celestes y aretes a juego" width="900" height="1200">
+      <button class="card" type="button" id="cardB" data-catalog="1" aria-label="Ver catálogo: 13 juegos de dijes y aretes y llaveros, desde S/ 25" tabindex="-1">
+        <span class="collage" aria-hidden="true"><img src="img/juego-flores-celestes.webp" alt="" width="900" height="1200"><img src="img/juego-corazon-dorado.webp" alt="" width="900" height="1200"><img src="img/juego-mandala-cobre.webp" alt="" width="900" height="1200"><img src="https://cdn.shopify.com/s/files/1/0794/8471/5161/files/0677fabf-248c-4146-9f3b-a4c0fbfc9e71.jpg?v=1796071239&width=900" alt="" width="900" height="1200"><b class="collage-count">13 modelos</b></span>
         <span>Dijes y aretes</span>
-        <b class="tag">S/ 25</b>
+        <b class="tag">Desde S/ 25</b>
       </button>
     </div>
 
