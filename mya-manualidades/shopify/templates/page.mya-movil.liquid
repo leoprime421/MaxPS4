@@ -1513,7 +1513,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     <img class="shop-thumb" id="shopThumb" src="" alt="">
     <div>
       <h2 id="shopTitle"></h2>
-      <p><strong class="price" id="shopPrice"></strong> · ¿A dónde lo enviamos?</p>
+      <p><strong class="price" id="shopPrice"></strong> · Pedido por WhatsApp</p>
     </div>
   </div>
   <button class="shop-close" id="shopClose" type="button" aria-label="Cerrar compra">×</button>
@@ -1553,7 +1553,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       <h3 id="payTitle">Elige cómo pagar</h3>
       <span class="pay-total" id="payTotal"></span>
     </div>
-    <p class="deliv-note" role="note"><b>Entrega:</b> la confirmamos contigo por WhatsApp. Según la cobertura de Shalom en tu zona, recoges en la agencia con tu DNI o, cuando Shalom lo permite, te lo llevan a domicilio.</p>
+    <p class="deliv-note" role="note"><b>¿A dónde lo enviamos?</b> Escríbenos por WhatsApp tu ciudad y la agencia Shalom donde quieres recogerlo. Ahí te confirmamos el envío: recojo en agencia con tu DNI o, cuando Shalom lo permite, entrega a domicilio.</p>
     <div class="unbox" role="note">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8Z M3 8l9 5 9-5 M12 13v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div>
@@ -2304,11 +2304,13 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       .then((j) => (PROV = j)).catch(() => null);
 
   const shipPlace = () => [dist, prov && prov.n, chosen].filter(Boolean).join(', ');
-  const ready = () => !!chosen && (auth.user ? !!addr : (!!prov || !PROV));
+  // Sin mapa: el cliente nos dice su ciudad y agencia por WhatsApp. Cambia a false para volver a mostrar el mapa.
+  const SIN_MAPA = true;
+  const ready = () => SIN_MAPA || (!!chosen && (auth.user ? !!addr : (!!prov || !PROV)));
   const orderMsg = () => {
     let m = `¡Hola MYA Manualidades! Quiero hacer un pedido:\n` +
       `• ${current.dataset.caption} — S/ ${current.dataset.price}\n` +
-      `• Envío por Shalom a ${shipPlace()} — ${gratis() ? 'gratis' : 'lo pago a Shalom'}\n` +
+      (SIN_MAPA ? `• Envío por Shalom — ${gratis() ? 'gratis' : 'lo pago a Shalom'} (te paso mi ciudad y agencia por aquí)\n` : `• Envío por Shalom a ${shipPlace()} — ${gratis() ? 'gratis' : 'lo pago a Shalom'}\n`) +
       `• Entrega: ${entrega()}\n` +
       `Total: S/ ${total()}\n`;
     if (addr) {
@@ -2362,7 +2364,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       confirmBtn.setAttribute('target', '_blank');
       confirmBtn.href = can ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMsg())}` : '#';
     }
-    if (!chosen) summary.textContent = 'Elige dónde lo enviamos para ver el envío y el total.';
+    if (!chosen && !SIN_MAPA) summary.textContent = 'Elige dónde lo enviamos para ver el envío y el total.';
     else summary.innerHTML = `<b class="total">Total S/ ${total()}</b> · ${envioTxt()}` +
       (on ? '' : auth.user ? ' · completa tus datos de recojo' : ' · elige la provincia');
   }
@@ -2734,6 +2736,7 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
     document.getElementById('shopTitle').textContent = current.dataset.caption;
     document.getElementById('shopPrice').textContent = 'S/ ' + current.dataset.price;
     shop.showModal();
+    if (SIN_MAPA) { document.getElementById('payBack').hidden = true; showPay(); return; }
     // returning customer: start from the saved address
     const saved = auth.user && store.get(auth.addrKey());
     const provs = await loadProvs();
@@ -2816,11 +2819,11 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
       if (!chosen || !document.getElementById('unboxOk').checked) e.preventDefault();
       return;
     }
-    if (!chosen || (PAGO_ON && !payMethod) || !document.getElementById('unboxOk').checked) { e.preventDefault(); return; }
+    if ((!chosen && !SIN_MAPA) || (PAGO_ON && !payMethod) || !document.getElementById('unboxOk').checked) { e.preventDefault(); return; }
     const br = confirmBtn.getBoundingClientRect();
     if (typeof lastTap !== 'undefined') lastTap = { x: br.left + br.width / 2, y: br.top + br.height / 2 };
     // let the link open WhatsApp first, then close the map and open the green
-    setTimeout(() => { closeShop(); showThanks(thanksOrigin()); }, 60);
+    setTimeout(() => { closeShop(); }, 60);
   });
   // ---------- libro de reclamaciones ----------
   const LIBRO_CORREO = 'myamanualidades2026@gmail.com';
