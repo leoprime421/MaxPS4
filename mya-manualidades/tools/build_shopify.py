@@ -38,15 +38,21 @@ FILES = {
 SPINS = {}
 # Vista 360°: fotos subidas a Archivos de Shopify, en orden de giro
 SPIN_URLS = {'img/nacimiento-360/': [
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM.jpg?v=1796075139&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_1.jpg?v=1796075141&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_2.jpg?v=1796075143&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_3.jpg?v=1796075143&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_4.jpg?v=1796075145&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_5.jpg?v=1796075147&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_6.jpg?v=1796075147&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_7.jpg?v=1796075149&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-11-30_at_1.10.14_PM_8.jpg?v=1796075151&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_1.jpg?v=1796240963&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_2.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_3.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_1.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_2.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_3.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_4.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_5.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_6.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_7.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_8.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_9.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_10.jpg?v=1796240962&width=900',
+    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_11.jpg?v=1796240962&width=900',
 ]}
 for base, n in SPINS.items():
     for k in range(n):
