@@ -28,7 +28,7 @@ ASSETS = {
 }
 # Fotos subidas a Configuración → Archivos de Shopify (se usan por su enlace del CDN)
 FILES = {
-    'img/belen.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/b53be0ba-0c93-4414-b7af-0251d9799f36.jpg?v=1796074627&width=900',
+    'img/belen.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_1.jpg?v=1796240963&width=900',
     'img/juego-flores-celestes.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/e17d07db-689c-4daa-bcb3-488a0059666c.jpg?v=1795980893&width=900',
     'img/juego-corazon-dorado.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/33701589-4c60-461e-b321-a438172e6125.jpg?v=1795980968&width=900',
     'img/juego-mandala-celeste.webp': 'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/df200d3b-daa0-4df6-ad8f-6627794630a2.jpg?v=1795980968&width=900',
@@ -39,14 +39,11 @@ SPINS = {}
 # Vista 360°: fotos subidas a Archivos de Shopify, en orden de giro
 SPIN_URLS = {'img/nacimiento-360/': [
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_1.jpg?v=1796240963&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_2.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.30_PM_3.jpg?v=1796240962&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_1.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_2.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_3.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_4.jpg?v=1796240962&width=900',
-    'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_5.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_6.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_7.jpg?v=1796240962&width=900',
     'https://cdn.shopify.com/s/files/1/0794/8471/5161/files/WhatsApp_Image_2026-12-02_at_1.45.31_PM_8.jpg?v=1796240962&width=900',
