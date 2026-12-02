@@ -2308,7 +2308,9 @@ dialog.terms::backdrop { background: rgba(40, 22, 14, .72); backdrop-filter: blu
   const SIN_MAPA = true;
   const ready = () => SIN_MAPA || (!!chosen && (auth.user ? !!addr : (!!prov || !PROV)));
   const orderMsg = () => {
-    let m = `¡Hola MYA Manualidades! Quiero hacer un pedido:\n` +
+    let foto = '';
+    try { foto = new URL(current.dataset.full, location.href).href + '\n'; } catch (_) { /* sin foto */ }
+    let m = foto + `¡Hola MYA Manualidades! Quiero hacer un pedido:\n` +
       `• ${current.dataset.caption} — S/ ${current.dataset.price}\n` +
       (SIN_MAPA ? `• Envío por Shalom — ${gratis() ? 'gratis' : 'lo pago a Shalom'} (te paso mi ciudad y agencia por aquí)\n` : `• Envío por Shalom a ${shipPlace()} — ${gratis() ? 'gratis' : 'lo pago a Shalom'}\n`) +
       `• Entrega: ${entrega()}\n` +
